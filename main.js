@@ -57,7 +57,7 @@ function format(message) {
         [/\*{2}(.+?)\*{2}/gm, '<b>$1</b>'],
         [/\*(.+?)\*/gm, '<i>$1</i>'],
         [/_{2}(.+?)_{2}/gm, '<u>$1</u>'],
-        [/~{2}(.+?)~{2}/gm, '<strike>$1</strike>'],
+        [/~{2}(.+?)~{2}/gm, '<s>$1</s>'],
         [/\|{2}(.+?)\|{2}/gm, '<mark>$1</mark>'],
         [/^# (.+)$/gm, '<h1>$1</h1>'],
         [/^#{2} (.+)$/gm, '<h2>$1</h2>'],
@@ -107,7 +107,12 @@ async function sendNotification(parameters) {
         }),
     });
 
-    const json = await response.json();
+    let json;
+    try {
+        json = await response.json();
+    } catch(_) {
+        return;
+    }
     
     const http_status = response.status;
     const json_status = json.status;
