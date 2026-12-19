@@ -65,6 +65,7 @@ function format(message) {
         [/^-# (.+)$/gm, '<small>$1</small>'],
         [/\[(.+)\]\((.+)\)/gm, '<a href="$2">$1</a>'],
         [/^> (.+)$/gm, '<q>$1</q>'],
+        [/\`(.+?)\`/gm, '<code>$1</code>'],
     ];
     let html = patterns.reduce((string, [pattern, substitution]) =>
         string.replaceAll(pattern, substitution)
